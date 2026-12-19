@@ -1,0 +1,15 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: WellEcho scenario evaluation for private, synthetic tests
+Resources:
+  WinterPlanner:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: ./
+      Runtime: nodejs22.x
+      Handler: lambda.handler
+      Timeout: 10
+      MemorySize: 256
+      Architectures:
+        - x86_64
+

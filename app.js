@@ -3,6 +3,7 @@ const label = (id, t) => ($(id).textContent = t);
 const fmt = (n) => (Math.abs(n) < 0.005 ? "0.00" : n.toFixed(2));
 const esc = (s) =>
   s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+let frozen = [];
 let data,
   selected = 1,
   run = 0,
@@ -40,7 +41,9 @@ function render() {
       r.total +
       " still covered. " +
       (p.closed.length
-        ? "Restoring this pipe would recover " +
+        ? (p.closed.length === 1
+            ? "Restoring this pipe would recover "
+            : "Restoring all frozen pipes would recover ") +
           (r.openServed - a.openExposure - a.withoutWell) +
           " allocations in that outage."
         : "Freeze a pipe to test the backup."),
@@ -136,6 +139,7 @@ function render() {
     (el, k) =>
       (el.onclick = () => {
         selected = k;
+        window.clearEcho?.();
         render();
       }),
   );
@@ -171,6 +175,7 @@ function render() {
       r.version,
   );
   label("policy", r.policy);
+  renderRepairs(p, r);
 }
 async function update(d = data, reset = false) {
   const n = ++run;
@@ -179,7 +184,8 @@ async function update(d = data, reset = false) {
     ...d,
     temp: Number($("temp").value),
     role: $("role").value,
-    closed: reset || !$("pipe").value ? [] : [$("pipe").value],
+    closed: reset ? [] : [...frozen],
+    budget: reset ? 1 : Number($("budget").value),
   };
   $("export").disabled = true;
   try {
@@ -191,9 +197,29 @@ async function update(d = data, reset = false) {
     if (!res.ok) throw Error();
     const result = await res.json();
     if (n !== run) return;
+    if (reset) window.clearEcho?.();
     data = d;
     report = { input, result };
     if (reset) {
+      frozen = [];
+      $("budget").value = "1";
+      $("closures").replaceChildren();
+      d.wells.forEach((w, i) =>
+        w.links.forEach((j) => {
+          const b = document.createElement("button");
+          b.textContent = w.name + " → " + d.areas[j];
+          const key = i + "-" + j;
+          b.dataset.key = key;
+          b.onclick = () => {
+            frozen = frozen.includes(key)
+              ? frozen.filter((k) => k !== key)
+              : [...frozen, key];
+            update();
+          };
+          $("closures").append(b);
+        }),
+      );
+      $("preset").disabled = $("closures").children.length < 3;
       $("pipe").replaceChildren(new Option("All pipes open", ""));
       d.wells.forEach((w, i) =>
         w.links.forEach((j) =>
@@ -241,7 +267,81 @@ async function reset() {
   }
 }
 $("reset").onclick = reset;
-for (const id of ["temp", "role", "pipe"]) $(id).oninput = () => update();
+for (const id of ["temp", "role", "budget"]) $(id).oninput = () => update();
+$("pipe").oninput = () => {
+  frozen = $("pipe").value ? [$("pipe").value] : [];
+  update();
+};
+$("preset").onclick = () => {
+  const keys = Array.from($("closures").children, (b) => b.dataset.key);
+  const example = ["0-0", "1-2", "2-3"];
+  frozen = example.every((k) => keys.includes(k)) ? example : keys.slice(0, 3);
+  update();
+};
+function renderRepairs(p, r) {
+  const { best, baseline, count, alternatives } = r.repairs;
+  const name = (key) => {
+    const [i, j] = key.split("-");
+    return p.wells[i].name + " → " + p.areas[j];
+  };
+  const names = (plan) => plan.fix.map(name).join(" + ") || "No repairs";
+  for (const b of $("closures").children) {
+    const off = p.closed.includes(b.dataset.key);
+    b.setAttribute("aria-pressed", String(off));
+    b.textContent = (off ? "Frozen · " : "Open · ") + name(b.dataset.key);
+  }
+  $("pipe").querySelector('[value="multi"]')?.remove();
+  if (p.closed.length > 1) {
+    const opt = new Option(p.closed.length + " frozen · see planner", "multi");
+    opt.disabled = true;
+    $("pipe").add(opt);
+    $("pipe").value = "multi";
+  } else $("pipe").value = p.closed[0] || "";
+  label(
+    "repairResult",
+    p.closed.length
+      ? names(best) + "  ·  " + count + " plans compared"
+      : "All pipes open. Select a pipe above to test a closure.",
+  );
+  $("comparison").innerHTML = [
+    "All wells running",
+    ...p.wells.map((w) => w.name + " offline"),
+    "Worst single outage",
+  ]
+    .map((s, k) => {
+      const val = (t) =>
+        k === 0 ? t.served : k === 4 ? t.floor : t.outages[k - 1];
+      return (
+        '<div class="measure"><span>' +
+        esc(s) +
+        '</span><progress aria-label="' +
+        (k + 1) +
+        ' coverage after repairs" max="' +
+        r.total +
+        '" value="' +
+        val(best) +
+        '"></progress><strong>' +
+        val(baseline) +
+        " → " +
+        val(best) +
+        "</strong></div>"
+      );
+    })
+    .join("");
+  $("options").replaceChildren();
+  for (const option of alternatives) {
+    const line = document.createElement("p");
+    line.textContent =
+      names(option) +
+      " · " +
+      option.floor +
+      " worst case · " +
+      option.served +
+      " all wells running";
+    $("options").append(line);
+  }
+  if (!alternatives.length) label("options", "No frozen pipes to compare.");
+}
 const dlg = document.querySelector("dialog"),
   area = document.querySelector("textarea");
 $("edit").onclick = () => {

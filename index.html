@@ -41,7 +41,7 @@
             aria-label="Wells connected to supply areas"
           ></svg>
           <label
-            >Simulate a frozen pipe
+            >Single-pipe preset
             <select id="pipe"></select
           ></label>
           <div id="impact" aria-live="polite"></div>
@@ -74,6 +74,60 @@
           <pre id="policy"></pre>
         </details>
       </article>
+      <article class="audit" id="storm">
+        <div class="between">
+          <small>05 &nbsp; / &nbsp; REPAIR PLANNER</small
+          ><button id="preset">Try three frozen pipes</button>
+        </div>
+        <h2>Which pipes should we restore?</h2>
+        <p class="muted">
+          Select frozen pipes. Each repair costs one slot. Compare coverage if
+          any one well stops.
+        </p>
+        <div id="closures"></div>
+        <label
+          >Repair slots<select id="budget">
+            <option value="1">One repair</option>
+            <option value="2">Two repairs</option>
+          </select></label
+        >
+        <div id="repairResult" aria-live="polite"></div>
+        <div id="comparison"></div>
+        <details>
+          <summary>Compare other repair options</summary>
+          <div id="options"></div>
+        </details>
+      </article>
+      <article class="audit" id="lab">
+        <small>06 &nbsp; / &nbsp; ECHO LAB</small>
+        <h2>From a waveform to a review</h2>
+        <p class="muted">
+          Test the matched filter with synthetic audio or a compatible local
+          recording. Raw audio stays in your browser.
+        </p>
+        <div class="controls">
+          <button id="clean">Try clear echoes</button
+          ><button id="noisy">Try competing echoes</button
+          ><label
+            >Local WAV <input type="file" id="audioFile" accept=".wav"
+          /></label>
+        </div>
+        <svg
+          id="plot"
+          viewBox="0 0 820 220"
+          aria-label="Three matched-filter traces over 800 milliseconds"
+        ></svg>
+        <p id="signalInfo" role="status"></p>
+        <button id="applyTimes" disabled>Apply timings to selected well</button>
+        <details>
+          <summary>Audio format and limitations</summary>
+          Three seconds of mono WAV with a reference chirp in the first 150 ms
+          of each second. Use the 12 ms sweep defined in signal.js. Echo search
+          spans 20–800 ms. The first peak is the reference. Gold dots mark
+          candidate returns. Unsuitable for speech or arbitrary recordings.
+          Timing alone cannot identify a water surface.
+        </details>
+      </article>
     </div>
     <footer>
       <button disabled id="edit">Edit scenario</button>
@@ -92,5 +146,7 @@
       </form>
     </dialog>
   </main>
+  <script src="/signal.js"></script>
   <script src="/app.js"></script>
+  <script src="/audio-ui.js"></script>
 </html>

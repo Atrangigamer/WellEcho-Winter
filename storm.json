@@ -1,0 +1,66 @@
+{
+  "areas": [
+    "Upper lane",
+    "Market",
+    "Old school",
+    "East bank"
+  ],
+  "demand": [
+    40,
+    35,
+    25,
+    30
+  ],
+  "wells": [
+    {
+      "name": "Ridge",
+      "capacity": 75,
+      "links": [
+        0,
+        1
+      ],
+      "baseline": 30,
+      "ms": [
+        180.44,
+        180.46,
+        180.42
+      ]
+    },
+    {
+      "name": "Orchard",
+      "capacity": 55,
+      "links": [
+        2,
+        3
+      ],
+      "baseline": 20,
+      "ms": [
+        127.5,
+        127.6,
+        127.55
+      ]
+    },
+    {
+      "name": "River",
+      "capacity": 40,
+      "links": [
+        1,
+        3
+      ],
+      "baseline": 15,
+      "ms": [
+        99,
+        120,
+        94
+      ]
+    }
+  ],
+  "temp": 2,
+  "role": "coordinator",
+  "closed": [
+    "0-0",
+    "1-2",
+    "2-3"
+  ],
+  "budget": 2
+}

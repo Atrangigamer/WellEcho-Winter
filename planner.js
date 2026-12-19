@@ -38,6 +38,7 @@ function plan(input) {
     .filter((i) => rows[i].allowed)
     .sort((a, b) => rows[b].exposed - rows[a].exposed);
   return {
+    repairs: require("./repairs")(input),
     served,
     openServed,
     total: demand.reduce((a, b) => a + b),

@@ -1,10 +1,10 @@
 {
   "name": "wellecho",
   "version": "1.0.0",
-  "description": "",
+  "description": "Winter water network simulation and AWS Cedar inspection planner",
   "main": "server.js",
   "scripts": {
-    "test": "node --test",
+    "test": "node --test engine.test.js resilience.test.js signal.test.js",
     "start": "node server.js"
   },
   "keywords": [],
@@ -13,5 +13,13 @@
   "type": "commonjs",
   "dependencies": {
     "@cedar-policy/cedar-wasm": "^4.16.0"
-  }
+  },
+  "files": [
+    "lambda.js",
+    "planner.js",
+    "engine.js",
+    "repairs.js",
+    "review.cedar",
+    "package-lock.json"
+  ]
 }

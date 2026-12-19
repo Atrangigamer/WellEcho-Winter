@@ -26,12 +26,33 @@ The browser posts to a local Node process. engine.js calculates the estimates an
 
 Concept inspired by the WellEcho proposal in the user-supplied Breakthrough AWS Hackathon Project Ideas PDF. No PDF assets included. OpenAI Codex generated the implementation, tests, documentation and demo under participant direction. Browser captures used Playwright Core (Apache-2.0), Windows speech synthesis and FFmpeg. These tools are not distributed here.
 
-For planning experiments only. No microphone capture, real-time telemetry, failure prediction, health advice, dispatch or water quality testing.
+For planning experiments only. Compatible WAV import only. No microphone capture, real-time telemetry, failure prediction, health advice, dispatch or water quality testing.
 
 ## Verification
 
-The ten Node tests exercise the policy, signal model, input validation, recovery estimates and HTTP endpoints. An exhaustive minimum-cut oracle checks 256 combinations. For a browser smoke test, follow the five steps above and verify that the viewer queue is empty. With the River → East bank link frozen and Orchard offline, coverage should be 75. Restoring that pipe increases it to 105.
+The seventeen Node tests exercise the policy, signal model, input validation, recovery estimates and HTTP endpoints. An exhaustive minimum-cut oracle checks 256 combinations. For a browser smoke test, follow the five steps above and verify that the viewer queue is empty. With the River → East bank link frozen and Orchard offline, coverage should be 75. Restoring that pipe increases it to 105.
 
 ## Why winter matters
 
 [NITI Aayog documents frozen distribution pipes in Ladakh](https://www.niti.gov.in/sites/default/files/2025-10/Compendium_on_All_Weather_Tap_Water_Supply_in_the_Higher_Reaches_of_the_Himalayas.pdf#page=70). [Echo-based measurement](https://www.bris.in.ua/en/urovnemer) and [network criticality](https://www.tandfonline.com/doi/full/10.1080/15732479.2020.1751664) have existing precedents. This experiment combines both with a review policy. It makes no claim to have invented the individual methods.
+
+## Compare repairs
+
+Open **Try three frozen pipes** and select **Two repairs**. Seven plans include doing nothing, three single repairs and three pairs. The best pair restores Ridge → Upper lane and Orchard → Old school. With all wells operating, coverage rises from 65 to 130. If any one well stops, the worst case improves from 35 to 75. Use the orange buttons to change the freeze pattern. This comparison assumes each repair consumes one equal slot and does not dispatch a crew.
+
+## AWS SAM workspace
+
+The same planner powers the web app and a private AWS Lambda handler. With AWS SAM CLI, Node and npm installed, run these from the repository root.
+
+    sam validate --lint --region ap-south-1
+    sam build
+    node check-build.js
+
+The last command invokes the packaged JavaScript handler in the local Node runtime and verifies it against the browser backend. For a container run with Docker active, use `sam local invoke WinterPlanner -e storm.json`. No deployment is required. No public route is configured. The sample caller supplies its demo role, so never expose this handler as an authenticated service without binding the principal to trusted identity claims.
+
+
+## Echo Lab
+
+Select Orchard, scroll to Echo Lab and try the two synthetic examples. The clear case resolves three peaks near 127.56 ms. Competing echoes disable Apply. Applying an accepted set replaces the selected well's timings and recalculates the review. A compatible recording is decoded locally in the browser. The server gets the timings and source label only.
+
+The experiment requires exactly three seconds of mono WAV under 2 MB. Each second starts with a 12 ms Hann-windowed linear sweep from 450 Hz to 3550 Hz within its first 150 ms. The browser resamples at 16 kHz. signal.js defines the reference and deterministic synthetic generator. A matched filter looks 20–800 ms after the reference in each frame. A noise threshold, relative amplitude tests and competing-peak checks reject some unreliable inputs. These checks cannot distinguish a water surface from another strong reflector. Never infer water safety or pump status from this prototype.

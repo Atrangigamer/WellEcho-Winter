@@ -306,3 +306,96 @@ button:disabled {
     width: 100%;
   }
 }
+#storm {
+  padding: 22px;
+}
+#storm .between {
+  flex-wrap: wrap;
+}
+#closures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 255px), 1fr));
+  gap: 7px;
+  margin: 12px 0;
+}
+#closures button {
+  text-align: left;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+#closures button[aria-pressed="true"] {
+  border-color: #ac4c20;
+  color: #863506;
+  background: #fff3e8;
+}
+#repairResult {
+  background: #103b50;
+  color: white;
+  border-radius: 10px;
+  padding: 14px;
+  margin: 14px 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.measure {
+  display: grid;
+  grid-template-columns: 1.4fr 3fr 1fr;
+  gap: 10px;
+  align-items: center;
+  padding: 6px 0;
+}
+.measure progress {
+  width: 100%;
+  accent-color: #087d72;
+}
+.measure strong {
+  text-align: right;
+}
+.measure:last-child {
+  border-top: 1px solid #cbdce1;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+@media (max-width: 600px) {
+  .measure {
+    grid-template-columns: 1fr 1fr;
+    font-size: 13px;
+  }
+  .measure progress {
+    grid-row: 2;
+    grid-column: span 2;
+  }
+  .measure span {
+    overflow-wrap: anywhere;
+  }
+}
+.controls {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.controls label {
+  gap: 10px;
+}
+.controls input {
+  max-width: 100%;
+  min-width: 0;
+}
+#plot {
+  background: #103b50;
+  border-radius: 12px;
+  margin-top: 16px;
+  max-height: 270px;
+}
+#plot:empty {
+  display: none;
+}
+#lab details,
+#storm details {
+  margin: 14px 0;
+}
+#signalInfo {
+  font-weight: 600;
+  color: #0c6059;
+}

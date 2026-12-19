@@ -63,7 +63,7 @@ function validate({ wells, areas, demand, temp, closed, role }) {
     temp < -20 ||
     temp > 30 ||
     !Array.isArray(closed) ||
-    !closed.every((k) => /^[0-2]-[0-3]$/.test(k)) ||
+    !closed.every((k) => typeof k === "string" && /^[0-2]-[0-3]$/.test(k)) ||
     !["viewer", "coordinator"].includes(role)
   )
     throw Error("Invalid network");

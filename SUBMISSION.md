@@ -9,3 +9,7 @@ AWS Cedar runs locally via cedar-wasm. It permits a simulated coordinator to que
 This is a planning prototype using synthetic data. It does not record sound or predict pump failure. Next comes a comparison with instrument readings and actual operator decisions.
 
 AI disclosure — OpenAI Codex generated the code, tests, documentation and narrated demo under participant direction. The initial idea came from the supplied Breakthrough AWS Hackathon Project Ideas PDF. Cedar is Apache-2.0. See the README for tool credits.
+
+## Repair and signal experiments
+
+Echo Lab derives candidate timings from three controlled chirps, using browser-side correlation and rejection of ambiguous peaks. In a separate three-pipe freeze scenario, the planner compares seven feasible plans with a two-repair budget. The best plan raises worst-case coverage from 35 to 75 homes across single-well outages. These are simulated allocations. AWS SAM CLI validated and built a private Lambda package. Its handler matched the local planner under Node.js. No cloud deployment is claimed.

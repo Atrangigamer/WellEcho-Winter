@@ -3,6 +3,8 @@ const http = require("node:http"),
   plan = require("./planner");
 const files = {
   "/": "index.html",
+  "/signal.js": "signal.js",
+  "/audio-ui.js": "audio-ui.js",
   "/app.js": "app.js",
   "/style.css": "style.css",
   "/sample.json": "sample.json",
