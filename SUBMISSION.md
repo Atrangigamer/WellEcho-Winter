@@ -1,0 +1,11 @@
+# WellEcho | Which well should we check first?
+
+On a freezing morning, a village water coordinator has one inspection slot. Cold air can distort echo-based depth estimates. A frozen backup pipe can leave a neighbourhood dependent on one well even while every tap still works.
+
+WellEcho takes three echo timings per well, compares fixed and temperature-adjusted depths, and rejects inconsistent readings. A maximum-flow model removes one well at a time to measure the additional households that would lose coverage. In the synthetic village, freezing one backup link raises Orchard’s potential shortfall from 25 to 55 households.
+
+AWS Cedar runs locally via cedar-wasm. It permits a simulated coordinator to queue a review only when the readings agree, the drop clears a margin and households would lose coverage. A viewer gets denied. The demo shows the policy and both decisions.
+
+This is a planning prototype using synthetic data. It does not record sound or predict pump failure. Next comes a comparison with instrument readings and actual operator decisions.
+
+AI disclosure — OpenAI Codex generated the code, tests, documentation and narrated demo under participant direction. The initial idea came from the supplied Breakthrough AWS Hackathon Project Ideas PDF. Cedar is Apache-2.0. See the README for tool credits.

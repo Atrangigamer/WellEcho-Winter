@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WellEcho · Winter water desk</title><link rel="stylesheet" href="/style.css">
+<header><nav><strong>◉ &nbsp;WellEcho</strong><small>WINTER WATER DESK</small><span></span><b>Simulated village</b><button id="reset">Reset</button></nav></header>
+<main><section class="hero"><div><small>01 &nbsp; / &nbsp; MORNING ROUND</small><h1 id="title">Checking readings…</h1><div id="why" aria-live="polite"></div></div><aside><label for="temp">Well air estimate &nbsp; <strong id="degrees"></strong></label><input type="range" id="temp" min="-20" max="30" value="2"><div class="between"><span>−20°C</span><span>30°C</span></div></aside></section>
+<div id="error" role="alert"></div>
+<div class="grid"><article><small>02 &nbsp; / &nbsp; SUPPLY NETWORK</small><h2><span id="coverage"></span> households covered</h2><div class="muted">Modelled capacity per round · select a well to trace its pipes</div>
+<svg viewBox="0 0 490 244" id="graph" role="img" aria-label="Wells connected to supply areas"></svg>
+<label>Simulate a frozen pipe <select id="pipe"></select></label></article>
+<article><small>03 &nbsp; / &nbsp; ECHO REVIEW</small><h2>Which drops hold up?</h2><div class="muted">Extra depth to water vs baseline · metres</div>
+<div id="rows"></div><div class="legend"><i></i>Fixed 20°C &nbsp; <i></i>Adjusted &nbsp; · &nbsp; Loss if well fails</div>
+</article></div>
+<article class="audit"><div class="between"><small>04 &nbsp; / &nbsp; AWS CEDAR &nbsp; · &nbsp; LOCAL POLICY</small><select aria-label="Simulate role" id="role"><option value="coordinator">Coordinator</option><option value="viewer">Viewer</option></select></div>
+<div id="decision"></div><details><summary>Inspect policy and calculation</summary><div id="math"></div><pre id="policy"></pre></details></article>
+<footer><button id="edit">Edit scenario</button> <button id="export">Save review JSON</button> &nbsp; Planning simulation only. Verify readings independently. No pump control or water safety assessment.</footer>
+<dialog><form id="form"><h2>Edit scenario</h2>Three wells and four areas. Links use area numbers 0–3. Enter three round-trip delays per well in ms, baseline in m and capacity in households.<textarea aria-label="Scenario JSON" rows="16"></textarea><p id="bad"></p><button>Apply</button> <button type="button" id="cancel">Cancel</button></form></dialog>
+</main><script src="/app.js"></script></html>
