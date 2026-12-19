@@ -1,0 +1,17 @@
+{
+  "name": "wellecho",
+  "version": "1.0.0",
+  "description": "",
+  "main": "server.js",
+  "scripts": {
+    "test": "node --test",
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "type": "commonjs",
+  "dependencies": {
+    "@cedar-policy/cedar-wasm": "^4.16.0"
+  }
+}
