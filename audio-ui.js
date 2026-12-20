@@ -1,9 +1,53 @@
 (() => {
   const el = (id) => document.getElementById(id);
-  let ticket = 0;
+  let ticket = 0,
+    observed = null;
+  const check = document.createElement("section");
+  check.innerHTML =
+    '<h3>Check a known distance</h3><p>Compare a candidate return with an independently measured flat reflector. Use the temperature slider above. Keep speaker and microphone together. A match cannot identify the reflector.</p><label>Measured distance (m) <input type="number" id="knownDistance" min="0.01" step="any" placeholder="e.g. 5"></label><p id="distanceResult" role="status"></p>';
+  el("signalInfo").after(check);
+  function compare() {
+    const t = Number(el("temp").value),
+      known = el("knownDistance").valueAsNumber;
+    const r = EchoLab.compareDistance(observed?.ms || [0, 0, 0], t, known);
+    const range =
+      "At " +
+      t +
+      "°C the search spans " +
+      r.minimum.toFixed(2) +
+      "–" +
+      r.maximum.toFixed(2) +
+      " m. ";
+    const summary = observed
+      ? observed.source +
+        " · median " +
+        r.median.toFixed(3) +
+        " m · spread " +
+        r.spread.toFixed(3) +
+        " m. "
+      : "";
+    const outside = known < r.minimum || known > r.maximum;
+    el("distanceResult").textContent =
+      range +
+      summary +
+      (outside
+        ? "Reference outside search range."
+        : !observed
+          ? "Analyse three pulses to compare."
+          : r.spread > 0.15
+            ? "Returns disagree. Repeat the test."
+            : !Number.isFinite(known)
+              ? "Enter an independent reference to calculate error."
+              : "Absolute difference " + Math.abs(r.error).toFixed(3) + " m.");
+  }
+  el("temp").addEventListener("input", compare);
+  el("knownDistance").addEventListener("input", compare);
+  compare();
   function show(samples, source) {
     const results = EchoLab.analyze(samples);
     const ms = results.map((t) => t.ms);
+    observed = { ms, source };
+    compare();
     const i = selected;
     el("plot").innerHTML = results
       .map((t, j) => {
@@ -50,6 +94,8 @@
     };
   }
   function clear() {
+    observed = null;
+    compare();
     ticket++;
     stopMic?.();
     el("plot").replaceChildren();

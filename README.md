@@ -8,7 +8,7 @@ A what-if tool for village water coordinators. A drop in water level and the los
 
 Use **Edit network** to change the three wells, four areas, allocations and routes. Cedar runs in the browser. **Share** encodes a snapshot in the URL fragment. Anyone with that link can read the scenario. Keep data fictional. Sign in with ChatGPT to save up to 30 plans per account. Use **My plans** to reopen or remove copies. The role selector simulates review policy independently of login.
 
-Echo Lab can play and record three chirps after you choose the microphone test and grant permission. Use low volume in a quiet room. Device processing or reflections may cause rejection or a wrong peak. Raw audio stays in memory in the browser. Only applied timings enter a plan. A detected return cannot identify a water surface.
+Echo Lab can play and record three chirps after you choose the microphone test and grant permission. Use low volume in a quiet room. Device processing or reflections may cause rejection or a wrong peak. Raw audio stays in memory in the browser. Only applied timings enter a plan. A detected return cannot identify a water surface. Use Check a known distance with an independent reference and the appropriate temperature. For example, at 20 °C a 5 m reflector implies a round trip near 29.12 ms. Keep the speaker and microphone together. Record repeated trials and rejected runs separately. The 20–800 ms search interval excludes close reflectors. No physical accuracy has been established.
 
 ## Run the standalone version
 
@@ -38,7 +38,7 @@ For planning experiments only. No real-time telemetry, failure prediction, healt
 
 ## Verification
 
-The 19 Node tests exercise the policy, signal model, input validation, recovery estimates and HTTP endpoints. An exhaustive minimum-cut oracle checks 256 combinations. For a browser smoke test, follow the five steps above and verify that the viewer queue is empty. With the River → East bank link frozen and Orchard offline, coverage should be 75. Restoring that pipe increases it to 105.
+The 22 Node tests exercise the policy, signal model, input validation, recovery estimates and HTTP endpoints. An exhaustive minimum-cut oracle checks 256 combinations. For a browser smoke test, follow the five steps above and verify that the viewer queue is empty. With the River → East bank link frozen and Orchard offline, coverage should be 75. Restoring that pipe increases it to 105.
 
 ## Hosted build
 
@@ -68,3 +68,4 @@ The last command invokes the packaged JavaScript handler in the local Node runti
 Select Orchard, scroll to Echo Lab and try the two synthetic examples. The clear case resolves three peaks near 127.56 ms. Competing echoes disable Apply. Applying an accepted set replaces the selected well's timings and recalculates the review. A compatible recording is decoded locally in the browser. The server gets the timings and source label only.
 
 The experiment requires exactly three seconds of mono WAV under 2 MB. Each second starts with a 12 ms Hann-windowed linear sweep from 450 Hz to 3550 Hz within its first 150 ms. The browser resamples at 16 kHz. signal.js defines the reference and deterministic synthetic generator. A matched filter looks 20–800 ms after the reference in each frame. A noise threshold, relative amplitude tests and competing-peak checks reject some unreliable inputs. These checks cannot distinguish a water surface from another strong reflector. Never infer water safety or pump status from this prototype.
+

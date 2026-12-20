@@ -40,11 +40,12 @@ const EchoLab = (() => {
         for (let k = 0; k < duration; k++) sum += x[j * hz + t + k] * ref[k];
         scores[t] = Math.abs(sum);
       }
+      // Exclude only the central correlation lobe (12 samples, 0.75 ms).
       const peak = (start, end, avoid = -9999) => {
         let best = -1,
           val = -1;
         for (let i = start; i < end; i++)
-          if (Math.abs(i - avoid) > duration && scores[i] > val) {
+          if (Math.abs(i - avoid) > 12 && scores[i] > val) {
             val = scores[i];
             best = i;
           }
@@ -67,7 +68,7 @@ const EchoLab = (() => {
       if (
         scores[echo] > 0.9 * scores[origin] ||
         scores[other] > 0.7 * scores[echo] ||
-        scores[peak(0, lo - 64, origin)] > 0.7 * scores[echo]
+        scores[peak(0, lo - 12, origin)] > 0.7 * scores[echo]
       )
         throw Error(
           "Competing peaks in pulse " + (j + 1) + ". Repeat the test.",
@@ -102,6 +103,17 @@ const EchoLab = (() => {
   function chirp() {
     return Float32Array.from(ref, (v) => v * 0.18);
   }
-  return { sample, analyze, hz, align, chirp };
+  function compareDistance(ms, temp, known) {
+    const scale = (331.3 + 0.606 * temp) / 2000;
+    const [a, b, c] = [...ms].sort((x, y) => x - y);
+    return {
+      median: b * scale,
+      spread: (c - a) * scale,
+      error: b * scale - known,
+      minimum: 20 * scale,
+      maximum: 800 * scale,
+    };
+  }
+  return { sample, analyze, hz, align, chirp, compareDistance };
 })();
 if (typeof module !== "undefined") module.exports = EchoLab;
