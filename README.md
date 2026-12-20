@@ -18,7 +18,8 @@ Echo Lab can play and record three chirps after you choose the microphone test a
 - Enter an independently known distance before analysing pulses. Export trials includes rejected analyses. Mean absolute error is computed only for accepted returns in the selected source group. Microphone permission failures do not generate a recording. Physical accuracy has not been established.
 - Download the offline HTML and open it with a recent browser supporting WebAssembly and DecompressionStream. The planner, Cedar policy, synthetic audio, WAV import and report generation travel with it. Use Export plan and Import plan for network scenarios. Cloud saves and microphone capture are online features. Browser storage for locally opened files varies by device.
 - Download inspection report creates a self-contained printable HTML file. It includes matching local readings. Check for private data before sharing.
-\n## Run the standalone version
+
+## Run the standalone version
 
 Use Node.js 22.13 or later with npm. From this directory run
 
