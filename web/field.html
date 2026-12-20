@@ -1,0 +1,19 @@
+<article id="village" class="audit">
+<small>VILLAGE MAP</small><h2>Where is the backup?</h2>
+<p class="muted">Schematic layout · Select a well or neighbourhood. Dashed lines are closed pipes. Colours show independent open well connections, before capacity limits.</p>
+<div class="fieldgrid"><div id="terrain"><svg viewBox="0 0 600 340" preserveAspectRatio="none" aria-hidden="true" id="paths"></svg><div id="pins"></div></div>
+<div><div class="key"><span>● 0 disconnected</span><span>● 1 dependent</span><span>● 2+ connected</span></div><div id="routeInfo" aria-live="polite"></div><div id="switches"></div></div></div>
+</article>
+<article class="audit" id="journal">
+<small>WATER LEVEL HISTORY</small>
+<div class="between"><h2>Depth below reference point</h2><select aria-label="History well" id="historyWell"></select></div>
+<p class="muted">Use one fixed reference point per well. Larger depths mean lower water. Entries stay in this browser, grouped by well name. Use unique names on shared devices.</p>
+<div class="fieldgrid"><div><div id="trend"></div><svg id="timeline" viewBox="0 0 560 235" role="img" aria-label="Water depth by date"></svg><p id="trendKey" class="muted"></p></div>
+<form id="logForm"><label>Date<input type="date" id="logged" required></label><label>Source<select id="source"><option value="manual">Independent measurement</option><option value="model">Current model estimate</option></select></label>
+<label>Depth (m)<input id="depth" type="number" min="0.001" step="any" max="300" required></label>
+<button class="primary">Add reading</button><button type="button" id="example">View example</button><div id="logStatus" role="status"></div></form></div>
+<details><summary>Review or remove readings</summary><div id="logRows"></div></details>
+</article>
+<article class="audit" id="fieldwork"><small>FIELD KIT</small><h2>Take the plan with you</h2>
+<div class="tools"><button class="primary" id="printout">Download inspection report</button><button id="fileSave">Export plan</button><button id="fileOpen">Import plan</button><input id="planUpload" type="file" accept=".json" hidden><a id="offline" class="primary" href="/offline.html" download="WellEcho-offline.html">Download offline app</a></div>
+<p class="muted" id="offlineHelp">Open the downloaded HTML in a modern browser. Export your plan and import it offline. Sign-in, sharing and cloud saves require the online site. Reports include the local history of matching wells.</p><div id="fileStatus" role="status"></div></article>

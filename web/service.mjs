@@ -32,6 +32,14 @@ export default {
         headers: { ...headers, "Content-Type": type },
       });
     }
+    if (request.method === "GET" && path === "/offline.html")
+      return new Response(portableHTML(assets), {
+        headers: {
+          ...headers,
+          "Content-Type": "text/html;charset=utf-8",
+          "Content-Disposition": 'attachment; filename="WellEcho-offline.html"',
+        },
+      });
     const owner = request.headers.get("oai-authenticated-user-id");
     if (path === "/api/session" && request.method === "GET")
       return json({ signedIn: !!owner });

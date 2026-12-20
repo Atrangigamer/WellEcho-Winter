@@ -269,11 +269,11 @@ $("reset").onclick = () => {
   reset();
 };
 async function boot() {
-  await account();
+  if (!portable) await account();
   try {
     const shared = location.hash.startsWith("#plan=");
-    const saved = sessionStorage.getItem("pendingPlan");
-    sessionStorage.removeItem("pendingPlan");
+    const saved = !portable && sessionStorage.getItem("pendingPlan");
+    if (!portable) sessionStorage.removeItem("pendingPlan");
     if (shared || saved) {
       if (location.hash.length > 16000) throw Error();
       const input = JSON.parse(
@@ -297,7 +297,6 @@ async function boot() {
   }
   await reset();
 }
-boot();
 window.addEventListener("hashchange", () => {
   if (location.hash.startsWith("#plan=")) boot();
 });

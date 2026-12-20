@@ -68,6 +68,13 @@ if (
   !app.includes("frozen = [...input.closed]")
 )
   throw Error("Upstream changed");
+app = app
+  .replace("renderRepairs(p, r);", "renderRepairs(p, r);fieldRender();")
+  .replace("selected = k;", "selected = k;focusArea=-1;")
+  .replace(
+    "if (reset) window.clearEcho?.();",
+    "if(reset){focusArea=-1;historyIndex=1;exampleMode=false;$('depth').value='';window.clearEcho?.()}",
+  );
 let html = read("index.html")
   .replace(/<header>[\s\S]*?<main>/, web("nav.html"))
   .replace(
@@ -79,9 +86,25 @@ let html = read("index.html")
   .replace("Edit scenario", "Advanced JSON")
   .replace("<footer>", '<footer><a href="/license">Cedar license</a>')
   .replace('class="hero"', 'class="hero" id="overview"');
+html = html
+  .replace(
+    '<article class="audit" id="storm">',
+    web("field.html").split('<article class="audit" id="fieldwork">')[0] +
+      '<article class="audit" id="storm">',
+  )
+  .replace(
+    "<footer>",
+    '<article class="audit" id="fieldwork">' +
+      web("field.html").split('<article class="audit" id="fieldwork">')[1] +
+      "<footer>",
+  );
 file("/", "text/html; charset=utf-8", html);
 file("/login", "text/html; charset=utf-8", web("login.html"));
-file("/style.css", "text/css", read("style.css") + web("desk.css"));
+file(
+  "/style.css",
+  "text/css",
+  read("style.css") + web("desk.css") + web("field.css"),
+);
 file("/sample.json", "application/json", read("sample.json"));
 file("/cedar.js", "text/javascript", read(cedar + "cedar_wasm.js"));
 file(
@@ -102,8 +125,24 @@ file(
     core,
     read("signal.js"),
     app,
-    read("audio-ui.js"),
+    read("audio-ui.js")
+      .replace(
+        "const aligned = EchoLab.align(pcm);",
+        "let aligned;try{aligned=EchoLab.align(pcm)}catch(err){trialRecord('Microphone test',null,err.message);throw err}",
+      )
+      .replace(
+        "const results = EchoLab.analyze(samples);",
+        "let results;try{results=EchoLab.analyze(samples)}catch(err){trialRecord(source,null,err.message);throw err}",
+      )
+      .replace(
+        "observed = { ms, source };",
+        "trialRecord(source,ms);observed = { ms, source };",
+      ),
     web("desk.js"),
+    web("field.js"),
+    web("reports.js"),
+    web("language.js"),
+    "boot();",
   ].join("\n;\n"),
 );
 file("/license", "text/plain; charset=utf-8", web("CEDAR-LICENSE.txt"));
@@ -115,6 +154,8 @@ fs.writeFileSync(
     JSON.stringify(asset) +
     ";\n" +
     logic +
+    "\n" +
+    web("portable.js") +
     "\n" +
     web("service.mjs"),
 );

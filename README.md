@@ -10,7 +10,15 @@ Use **Edit network** to change the three wells, four areas, allocations and rout
 
 Echo Lab can play and record three chirps after you choose the microphone test and grant permission. Use low volume in a quiet room. Device processing or reflections may cause rejection or a wrong peak. Raw audio stays in memory in the browser. Only applied timings enter a plan. A detected return cannot identify a water surface. Use Check a known distance with an independent reference and the appropriate temperature. For example, at 20 °C a 5 m reflector implies a round trip near 29.12 ms. Keep the speaker and microphone together. Record repeated trials and rejected runs separately. The 20–800 ms search interval excludes close reflectors. No physical accuracy has been established.
 
-## Run the standalone version
+## Using the browser field kit
+
+- Select हिन्दी for the Hindi interface. Technical details, code and some diagnostic text remain in English.
+- Village map shows schematic connections only. Select East bank and close River to see how losing one backup changes exposure. Connection counts alone cannot establish capacity.
+- History accepts measured depths and model estimates separately, one reading per well name, calendar date and source. The example never enters reports. Records use this browser's local storage and are visible to other people sharing the same browser profile. Separate villages by using distinct well names. No history sync or backup is implied.
+- Enter an independently known distance before analysing pulses. Export trials includes rejected analyses. Mean absolute error is computed only for accepted returns in the selected source group. Microphone permission failures do not generate a recording. Physical accuracy has not been established.
+- Download the offline HTML and open it with a recent browser supporting WebAssembly and DecompressionStream. The planner, Cedar policy, synthetic audio, WAV import and report generation travel with it. Use Export plan and Import plan for network scenarios. Cloud saves and microphone capture are online features. Browser storage for locally opened files varies by device.
+- Download inspection report creates a self-contained printable HTML file. It includes matching local readings. Check for private data before sharing.
+\n## Run the standalone version
 
 Use Node.js 22.13 or later with npm. From this directory run
 
@@ -38,7 +46,7 @@ For planning experiments only. No real-time telemetry, failure prediction, healt
 
 ## Verification
 
-The 22 Node tests exercise the policy, signal model, input validation, recovery estimates and HTTP endpoints. An exhaustive minimum-cut oracle checks 256 combinations. For a browser smoke test, follow the five steps above and verify that the viewer queue is empty. With the River → East bank link frozen and Orchard offline, coverage should be 75. Restoring that pipe increases it to 105.
+The 26 Node tests exercise the policy, signal model, input validation, recovery estimates and HTTP endpoints. An exhaustive minimum-cut oracle checks 256 combinations. For a browser smoke test, follow the five steps above and verify that the viewer queue is empty. With the River → East bank link frozen and Orchard offline, coverage should be 75. Restoring that pipe increases it to 105.
 
 ## Hosted build
 
@@ -68,4 +76,5 @@ The last command invokes the packaged JavaScript handler in the local Node runti
 Select Orchard, scroll to Echo Lab and try the two synthetic examples. The clear case resolves three peaks near 127.56 ms. Competing echoes disable Apply. Applying an accepted set replaces the selected well's timings and recalculates the review. A compatible recording is decoded locally in the browser. The server gets the timings and source label only.
 
 The experiment requires exactly three seconds of mono WAV under 2 MB. Each second starts with a 12 ms Hann-windowed linear sweep from 450 Hz to 3550 Hz within its first 150 ms. The browser resamples at 16 kHz. signal.js defines the reference and deterministic synthetic generator. A matched filter looks 20–800 ms after the reference in each frame. A noise threshold, relative amplitude tests and competing-peak checks reject some unreliable inputs. These checks cannot distinguish a water surface from another strong reflector. Never infer water safety or pump status from this prototype.
+
 

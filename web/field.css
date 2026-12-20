@@ -1,0 +1,208 @@
+nav {
+  height: auto;
+  min-height: 66px;
+  flex-wrap: wrap;
+  padding: 9px 0;
+}
+nav button {
+  background: transparent;
+}
+#language {
+  border: 1px solid #8eb2b6;
+  color: #fff;
+}
+#language:hover {
+  background: #185465;
+}
+section,
+article {
+  scroll-margin-top: 12px;
+}
+.tabs {
+  gap: 8px 21px;
+}
+.fieldgrid {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 28px;
+  align-items: center;
+}
+.fieldgrid > * {
+  min-width: 0;
+}
+#terrain {
+  isolation: isolate;
+  position: relative;
+  height: clamp(305px, 32vw, 395px);
+  background: #e9f4ed;
+  border-radius: 15px;
+  overflow: hidden;
+}
+#paths {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+#pins button {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 26%;
+  font-size: clamp(12px, 1vw, 15px);
+  overflow-wrap: anywhere;
+  padding: 6px 3px;
+  background: white;
+  border: 2px solid var(--tone);
+  box-shadow: 0 2px 6px #1b39471a;
+  color: #10364b;
+}
+#pins button b {
+  color: var(--tone);
+  display: block;
+}
+#pins button[aria-pressed="true"] {
+  outline: 3px solid #143e56;
+  outline-offset: 2px;
+}
+#pins button.well {
+  color: white;
+  background: #143e56;
+}
+.key {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  font-weight: 650;
+}
+.key span:first-child {
+  color: #b13624;
+}
+.key span:nth-child(2) {
+  color: #925300;
+}
+.key span:last-child {
+  color: #007567;
+}
+#switches button {
+  display: block;
+  margin: 7px 0;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+#routeInfo {
+  margin-top: 18px;
+  overflow-wrap: anywhere;
+}
+#routeInfo strong,
+#trend {
+  display: block;
+  font-size: 21px;
+  font-weight: 700;
+}
+#timeline {
+  width: 100%;
+  background: #f2f8f8;
+  border-radius: 12px;
+  margin-top: 12px;
+}
+#logForm {
+  display: grid;
+  gap: 10px;
+}
+#logForm label {
+  display: grid;
+  gap: 4px;
+}
+#logForm input,
+#knownDistance,
+#logForm select {
+  font: inherit;
+  border: 1px solid #acbfc8;
+  border-radius: 7px;
+  padding: 9px;
+  max-width: 100%;
+  min-width: 0;
+  background: white;
+  color: #10354b;
+}
+#logRows > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid #ccdadd;
+}
+#historyWell {
+  max-width: 45%;
+}
+#fieldwork .primary {
+  text-decoration: none;
+  cursor: pointer;
+}
+#logStatus,
+#fileStatus {
+  color: #90470b;
+  font-weight: 600;
+}
+@media (max-width: 800px) {
+  .fieldgrid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .tabs {
+    gap: 3px 15px;
+  }
+  nav {
+    gap: 7px;
+  }
+  #journal .between {
+    flex-wrap: wrap;
+  }
+  #historyWell {
+    max-width: 100%;
+  }
+  #pins button {
+    font-size: 12px;
+  }
+  #terrain {
+    height: 345px;
+  }
+}
+
+#paths {
+  margin: 0;
+}
+#lab section {
+  padding: 16px;
+  border: 1px solid #cce3e0;
+  background: #f1f9f7;
+  border-radius: 12px;
+  margin: 16px 0;
+}
+#lab section h3 {
+  margin-top: 0;
+}
+#bench {
+  font-size: 14px;
+  color: #30556a;
+}
+#lab section label {
+  flex-wrap: wrap;
+}
+#distanceResult {
+  font-weight: 600;
+}
+#village h2,
+#journal h2,
+#fieldwork h2 {
+  margin: 8px 0;
+}
+#journal .between {
+  gap: 8px;
+}
+html[lang="hi"] small {
+  letter-spacing: 0;
+}
