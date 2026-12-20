@@ -206,3 +206,6 @@ article {
 html[lang="hi"] small {
   letter-spacing: 0;
 }
+
+#capacityNote {margin-top:1rem;padding:1rem;border-left:4px solid #127569;background:#eaf7f4;color:#103c42;border-radius:8px;line-height:1.6;overflow-wrap:anywhere}
+#capacityNote small {letter-spacing:normal;text-transform:none;color:#365b60}

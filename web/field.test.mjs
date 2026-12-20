@@ -82,3 +82,26 @@ test("offline download packages scripts, sample and WASM without a remote depend
   );
   assert.ok(html.length > 1000000);
 });
+
+test("repair comparison reproduces the film and flags a wrong outage", async () => {
+  const { default: bound } = await import("../capacity-bound.js");
+  const { default: repairs } = await import("../repairs.js");
+  const check = Function("bound", read("web/crosscheck.js").split("const capacityNote")[0] + ";return checkCapacity")(bound);
+  const p = JSON.parse(read("storm.json"));
+  const one = repairs({...p, budget: 1}), two = repairs({...p, budget: 2});
+  assert.deepEqual(check(p, one, two), [35, 65, 75]);
+  two.best.outages[2]--;
+  assert.equal(check(p, one, two), null);
+});
+
+test("shared plans restore even if the browser blocks session storage", async () => {
+  const code = read("web/desk.js").split("async function boot() {")[1].split('window.addEventListener("hashchange"')[0];
+  const p = JSON.parse(read("storm.json"));
+  p.areas[0] = "गाँव";
+  const location = {hash:"#plan=" + Buffer.from(JSON.stringify(p)).toString("base64")};
+  let actual;
+  const boot = Function("location","sessionStorage","restore","history","account","portable","label","reset","return async function boot() {" + code)(
+    location,{getItem(){throw Error("blocked")}},x=>{actual=x},{replaceState(){}},()=>{},false,assert.fail,assert.fail);
+  await boot();
+  assert.deepEqual(actual,p);
+});

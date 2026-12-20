@@ -231,7 +231,7 @@ function switchLanguage() {
   document.documentElement.lang = hindi ? "hi" : "en";
   label("language", hindi ? "English" : "हिन्दी");
   translateTree(document.body);
-  if (report) fieldRender();
+  if (report) { fieldRender(); crossCheck(); }
   showTrials();
 }
 $("language").onclick = () => {

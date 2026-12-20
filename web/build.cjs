@@ -69,7 +69,7 @@ if (
 )
   throw Error("Upstream changed");
 app = app
-  .replace("renderRepairs(p, r);", "renderRepairs(p, r);fieldRender();")
+  .replace("renderRepairs(p, r);", "renderRepairs(p, r);fieldRender();crossCheck();")
   .replace("selected = k;", "selected = k;focusArea=-1;")
   .replace(
     "if (reset) window.clearEcho?.();",
@@ -141,6 +141,8 @@ file(
     web("desk.js"),
     web("field.js"),
     web("reports.js"),
+    read("capacity-bound.js").split("module.exports")[0],
+    web("crosscheck.js"),
     web("language.js"),
     "boot();",
   ].join("\n;\n"),

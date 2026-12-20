@@ -36,7 +36,7 @@ async function account() {
 }
 function remember() {
   try {
-    if (!signed && report)
+    if (!signed && report && !$("export").disabled)
       sessionStorage.setItem(
         "pendingPlan",
         JSON.stringify(clean(report.input)),
@@ -272,10 +272,15 @@ async function boot() {
   if (!portable) await account();
   try {
     const shared = location.hash.startsWith("#plan=");
-    const saved = !portable && sessionStorage.getItem("pendingPlan");
-    if (!portable) sessionStorage.removeItem("pendingPlan");
+    let saved;
+    if (!portable) {
+      try {
+        saved = sessionStorage.getItem("pendingPlan");
+        sessionStorage.removeItem("pendingPlan");
+      } catch { /* Shared links still work with storage disabled. */ }
+    }
     if (shared || saved) {
-      if (location.hash.length > 16000) throw Error();
+      if (shared && location.hash.length > 16000) throw Error();
       const input = JSON.parse(
         shared
           ? new TextDecoder().decode(
