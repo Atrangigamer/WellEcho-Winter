@@ -28,6 +28,7 @@ const messages = {
   "The coordinator and viewer controls simulate Cedar policy decisions. Signing in only controls your private library.":
     "भूमिकाएँ Cedar के निर्णय का अनुकरण करती हैं। साइन इन से केवल निजी योजनाएँ खुलती हैं।",
 
+  "Loading your plans…": "आपकी योजनाएँ लोड हो रही हैं…",
   "My plans": "मेरी योजनाएँ",
   "Sign in": "साइन इन",
   "Sign out": "साइन आउट",

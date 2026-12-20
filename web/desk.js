@@ -113,11 +113,12 @@ $("save").onclick = guard(async () => {
 $("library").onclick = guard(async () => {
   if (!requireAccount()) return;
   openPanel("My plans", "<p>Loading your plans…</p>");
+  const loading = content.firstElementChild;
   const items = await api("plans");
-  if ($("panelTitle").textContent !== "My plans") return;
+  if (!panel.open || content.firstElementChild !== loading) return;
   content.textContent = items.length
-    ? items.length + " of 30 plans"
-    : "No saved plans. Choose Save plan to keep a copy.";
+    ? items.length + say(" of 30 plans", " / 30 योजनाएँ")
+    : say("No saved plans. Choose Save plan to keep a copy.", "कोई योजना नहीं है। एक प्रति रखने के लिए योजना सहेजें।");
   for (const item of items) {
     const row = document.createElement("div");
     row.className = "plan";
@@ -128,11 +129,13 @@ $("library").onclick = guard(async () => {
       new Date(item.created).toLocaleString() +
       " · " +
       item.input.closed.length +
-      " frozen";
+      say(" frozen", " जमे हुए पाइप");
     const [load, remove] = row.querySelectorAll("button");
+    load.textContent = say("Open", "खोलें");
+    remove.textContent = say("Remove", "हटाएँ");
     load.onclick = guard(() => restore(item.input, item.title));
     remove.onclick = guard(async () => {
-      if (!confirm("Remove this saved plan? " + item.title)) return;
+      if (!confirm(say("Remove this saved plan? ", "यह योजना हटाएँ? ") + item.title)) return;
       await api("plans", { action: "remove", id: item.id });
       $("library").click();
     });

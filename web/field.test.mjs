@@ -105,3 +105,23 @@ test("shared plans restore even if the browser blocks session storage", async ()
   await boot();
   assert.deepEqual(actual,p);
 });
+
+test("Hindi library renders after translation and ignores replaced panels", async () => {
+  const code = read("web/desk.js").split('$("library").onclick = guard(')[1].split('\n$("share").onclick')[0];
+  const panel = {open:true}, content = {}, title = {};
+  let finish;
+  const load = Function("requireAccount","openPanel","content","panel","api","$","say","return (" + code.trim().slice(0,-2) + ")")(
+    ()=>true,()=>{content.firstElementChild={}},content,panel,
+    ()=>new Promise(resolve=>{finish=resolve}),()=>title,(en,hi)=>hi);
+  const pending = load();
+  title.textContent = "मेरी योजनाएँ";
+  finish([]);
+  await pending;
+  assert.match(content.textContent,/कोई योजना/);
+  const old = load();
+  content.firstElementChild = {};
+  content.textContent = "New panel";
+  finish([]);
+  await old;
+  assert.equal(content.textContent,"New panel");
+});

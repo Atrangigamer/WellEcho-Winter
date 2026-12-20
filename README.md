@@ -2,6 +2,8 @@
 
 [Open WellEcho](https://wellecho-winter.moulikgupta35.chatgpt.site/) · [Sign in](https://wellecho-winter.moulikgupta35.chatgpt.site/login) · [Watch the Winter Hacks demo](https://youtu.be/FJh3kXKl5wI)
 
+[**Download the PowerPoint**](https://github.com/Atrangigamer/WellEcho-Winter/raw/refs/heads/main/WellEcho.pptx) · [**Project guide and test protocol**](GUIDE.md)
+
 A what-if tool for village water coordinators. A drop in water level and the loss of a backup pipe are different events. Explore both before choosing which well to check. All 130 households and all measurements in the example are fictional.
 
 ## Public planner
@@ -53,7 +55,7 @@ Run `node scenario-audit.cjs` without a file for the reproducible test suite. It
 
 ## Verification
 
-The 26 Node tests exercise the policy, signal model, input validation, recovery estimates and HTTP endpoints. An exhaustive minimum-cut oracle checks 256 combinations. For a browser smoke test, follow the five steps above and verify that the viewer queue is empty. With the River → East bank link frozen and Orchard offline, coverage should be 75. Restoring that pipe increases it to 105.
+The 29 Node tests exercise the policy, signal model, input validation, recovery estimates and HTTP endpoints. An exhaustive minimum-cut oracle checks 256 combinations. For a browser smoke test, follow the five steps above and verify that the viewer queue is empty. With the River → East bank link frozen and Orchard offline, coverage should be 75. Restoring that pipe increases it to 105.
 
 ## Hosted build
 
