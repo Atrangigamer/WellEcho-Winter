@@ -4,7 +4,7 @@
   "description": "Winter water network simulation and AWS Cedar inspection planner",
   "main": "server.js",
   "scripts": {
-    "test": "node --test engine.test.js resilience.test.js signal.test.js",
+    "test": "node --test engine.test.js resilience.test.js signal.test.js web/hosted.test.mjs",
     "start": "node server.js"
   },
   "keywords": [],

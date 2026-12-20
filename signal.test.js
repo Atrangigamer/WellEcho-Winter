@@ -29,3 +29,14 @@ test("inverted echoes retain timing", () => {
     for (let k = 3000; k < 3800; k++) x[j * 16000 + k] *= -1;
   assert.equal(analyze(x)[0].ms, 127.5);
 });
+test("microphone alignment tolerates leading silence and rejects empty input", () => {
+  const { align, chirp } = require("./signal");
+  const captured = new Float32Array(67200);
+  captured.set(sample(), 6350);
+  assert.deepEqual(
+    analyze(align(captured)).map((r) => r.ms),
+    [127.5, 127.5625, 127.625],
+  );
+  assert.throws(() => align(new Float32Array(67200)));
+  assert.equal(chirp().length, 192);
+});

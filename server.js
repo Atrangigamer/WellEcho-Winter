@@ -5,6 +5,7 @@ const files = {
   "/": "index.html",
   "/signal.js": "signal.js",
   "/audio-ui.js": "audio-ui.js",
+  "/capture.js": "web/capture.js",
   "/app.js": "app.js",
   "/style.css": "style.css",
   "/sample.json": "sample.json",

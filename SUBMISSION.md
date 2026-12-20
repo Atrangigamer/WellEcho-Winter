@@ -6,7 +6,7 @@ WellEcho takes three echo timings per well, compares fixed and temperature-adjus
 
 AWS Cedar runs locally via cedar-wasm. It permits a simulated coordinator to queue a review only when the readings agree, the drop clears a margin and households would lose coverage. A viewer gets denied. The demo shows the policy and both decisions.
 
-This is a planning prototype using synthetic data. It does not record sound or predict pump failure. Next comes a comparison with instrument readings and actual operator decisions.
+This is a planning prototype using synthetic data. The current [hosted version](https://wellecho-winter.moulikgupta35.chatgpt.site/) adds an optional in-browser microphone test, account libraries and shared snapshots. Candidate echoes need independent verification. WellEcho does not predict pump failure. Next comes a comparison with instrument readings and actual operator decisions.
 
 AI disclosure — OpenAI Codex generated the code, tests, documentation and narrated demo under participant direction. The initial idea came from the supplied Breakthrough AWS Hackathon Project Ideas PDF. Cedar is Apache-2.0. See the README for tool credits.
 

@@ -1,10 +1,18 @@
 # WellEcho | Winter water desk
 
-A local what-if tool for village water coordinators. A drop in water level and the loss of a backup pipe are different events. Explore both before choosing which well to check. All 130 households and all measurements in the example are fictional.
+[Open WellEcho](https://wellecho-winter.moulikgupta35.chatgpt.site/) · [Sign in](https://wellecho-winter.moulikgupta35.chatgpt.site/login) · [Original demo](https://youtu.be/BGoDY6pO-eA)
 
-## Run
+A what-if tool for village water coordinators. A drop in water level and the loss of a backup pipe are different events. Explore both before choosing which well to check. All 130 households and all measurements in the example are fictional.
 
-Use Node.js 22 or later with npm. From this directory run
+## Public planner
+
+Use **Edit network** to change the three wells, four areas, allocations and routes. Cedar runs in the browser. **Share** encodes a snapshot in the URL fragment. Anyone with that link can read the scenario. Keep data fictional. Sign in with ChatGPT to save up to 30 plans per account. Use **My plans** to reopen or remove copies. The role selector simulates review policy independently of login.
+
+Echo Lab can play and record three chirps after you choose the microphone test and grant permission. Use low volume in a quiet room. Device processing or reflections may cause rejection or a wrong peak. Raw audio stays in memory in the browser. Only applied timings enter a plan. A detected return cannot identify a water surface.
+
+## Run the standalone version
+
+Use Node.js 22.13 or later with npm. From this directory run
 
     npm ci
     npm test
@@ -22,15 +30,19 @@ Open http://127.0.0.1:4173 in a browser. After installation the app uses only lo
 
 ## Implementation and credits
 
-The browser posts to a local Node process. engine.js calculates the estimates and network capacity. planner.js invokes [Cedar](https://github.com/cedar-policy/cedar) through @cedar-policy/cedar-wasm 4.16.0 (Apache-2.0) on each well. The queue contains authorized indices only. No cloud account required. See [graph design](GRAPH.md) and [submission notes](SUBMISSION.md).
+The standalone browser posts to a local Node process. engine.js calculates the estimates and network capacity. planner.js invokes [Cedar](https://github.com/cedar-policy/cedar) through @cedar-policy/cedar-wasm 4.16.0 (Apache-2.0) on each well. The queue contains authorized indices only. No cloud account required. See [graph design](GRAPH.md) and [submission notes](SUBMISSION.md).
 
 Concept inspired by the WellEcho proposal in the user-supplied Breakthrough AWS Hackathon Project Ideas PDF. No PDF assets included. OpenAI Codex generated the implementation, tests, documentation and demo under participant direction. Browser captures used Playwright Core (Apache-2.0), Windows speech synthesis and FFmpeg. These tools are not distributed here.
 
-For planning experiments only. Compatible WAV import only. No microphone capture, real-time telemetry, failure prediction, health advice, dispatch or water quality testing.
+For planning experiments only. No real-time telemetry, failure prediction, health advice, dispatch or water quality testing.
 
 ## Verification
 
-The seventeen Node tests exercise the policy, signal model, input validation, recovery estimates and HTTP endpoints. An exhaustive minimum-cut oracle checks 256 combinations. For a browser smoke test, follow the five steps above and verify that the viewer queue is empty. With the River → East bank link frozen and Orchard offline, coverage should be 75. Restoring that pipe increases it to 105.
+The 19 Node tests exercise the policy, signal model, input validation, recovery estimates and HTTP endpoints. An exhaustive minimum-cut oracle checks 256 combinations. For a browser smoke test, follow the five steps above and verify that the viewer queue is empty. With the River → East bank link frozen and Orchard offline, coverage should be 75. Restoring that pipe increases it to 105.
+
+## Hosted build
+
+Run `node web/build.cjs worker/index.js` after npm ci. The generated module serves the browser assets and private plan API. Use a Sites Worker with the DB binding and web/drizzle migration. This service relies on the Sites identity proxy to supply the authenticated user ID. Never expose it behind an untrusted forwarding layer. The hosted tests exercise two synthetic identities with SQLite. They do not perform a real account login.
 
 ## Why winter matters
 

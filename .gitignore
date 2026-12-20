@@ -3,3 +3,5 @@ node_modules/
 .env
 
 .aws-sam/
+
+/worker/index.js

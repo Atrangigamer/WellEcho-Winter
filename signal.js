@@ -84,6 +84,24 @@ const EchoLab = (() => {
     }
     return result;
   }
-  return { sample, analyze, hz };
+  function align(pcm) {
+    let best = 0,
+      start = -1;
+    for (let i = 1200; i <= Math.min(17200, pcm.length - 46800); i++) {
+      let sum = 0;
+      for (let j = 0; j < duration; j++) sum += pcm[i + j] * ref[j];
+      if (Math.abs(sum) > best) {
+        best = Math.abs(sum);
+        start = i;
+      }
+    }
+    if (best < 0.001 || start < 1200)
+      throw Error("No reference chirp detected.");
+    return pcm.slice(start - 1200, start - 1200 + 48000);
+  }
+  function chirp() {
+    return Float32Array.from(ref, (v) => v * 0.18);
+  }
+  return { sample, analyze, hz, align, chirp };
 })();
 if (typeof module !== "undefined") module.exports = EchoLab;

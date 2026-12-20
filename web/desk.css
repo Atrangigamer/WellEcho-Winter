@@ -1,0 +1,273 @@
+body {
+  font-size: 16px;
+}
+small {
+  font-size: 12px;
+}
+.muted,
+.legend,
+footer {
+  font-size: 14px;
+}
+nav a,
+.primary,
+.guest {
+  display: inline-block;
+  padding: 9px 15px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 650;
+}
+nav a {
+  color: #113648;
+  background: #98ebdc;
+}
+nav button {
+  color: white;
+}
+.scope,
+.tools,
+.tabs,
+.routes {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.scope {
+  justify-content: space-between;
+  padding: 23px 0 12px;
+}
+.scope h2 {
+  font-size: 26px;
+  margin: 5px 0;
+  overflow-wrap: anywhere;
+}
+.scope > div {
+  max-width: 100%;
+}
+.tabs {
+  border-bottom: 1px solid #cbdadc;
+  gap: 22px;
+}
+.tabs a,
+.tabs button {
+  font-size: 14px;
+  color: #24566c;
+  font-weight: 650;
+  padding: 10px 0;
+  text-decoration: none;
+  border: 0;
+  background: none;
+}
+.tabs button {
+  margin-left: auto;
+}
+.primary,
+.primary:hover {
+  background: #076f66;
+  color: white;
+  border-color: #076f66;
+}
+.primary:hover {
+  background: #075d57;
+}
+dialog {
+  width: min(650px, 95vw);
+  max-height: 90dvh;
+  color: #10354b;
+  padding: 26px;
+  overflow: auto;
+}
+dialog::backdrop {
+  background: #0c263c95;
+  backdrop-filter: blur(4px);
+}
+#message,
+#notice:not(:empty) {
+  color: #78470a;
+  background: #fff5dc;
+  border-radius: 7px;
+  padding: 8px;
+  margin-top: 12px;
+}
+#message:empty {
+  display: none;
+}
+#content input:not([type="checkbox"]) {
+  min-width: 0;
+  width: 100%;
+  border: 1px solid #9db4bd;
+  color: inherit;
+  border-radius: 6px;
+  padding: 9px;
+  font: inherit;
+}
+#content fieldset {
+  border: 1px solid #d0dde2;
+  border-radius: 10px;
+  margin: 18px 0;
+  padding: 14px;
+  min-width: 0;
+}
+#content legend {
+  font-weight: 700;
+}
+#content label {
+  font-size: 14px;
+  display: block;
+  min-width: 0;
+}
+#content form > button {
+  margin-top: 15px;
+}
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.times {
+  grid-template-columns: repeat(3, 1fr);
+}
+.routes label {
+  border-radius: 6px;
+  padding: 5px 8px;
+  background: #edf4f5;
+}
+.plan {
+  padding: 14px 0;
+  border-bottom: 1px solid #d6e1e3;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.plan div {
+  flex: 1 1 200px;
+  overflow-wrap: anywhere;
+}
+.plan span {
+  display: block;
+  font-size: 14px;
+  color: #516879;
+}
+select {
+  appearance: none;
+  padding-right: 30px;
+  background-image:
+    linear-gradient(45deg, transparent 50%, #29596b 50%),
+    linear-gradient(135deg, #29596b 50%, transparent 50%);
+  background-position:
+    calc(100% - 15px) 52%,
+    calc(100% - 10px) 52%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}
+.signin {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 22px 0;
+  background: #e5eff1;
+}
+.signin main {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  max-width: 900px;
+  background: white;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 20px 75px #1339521b;
+}
+.portrait,
+.signin section {
+  padding: 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.portrait {
+  background: #103349;
+  color: white;
+  gap: 40px;
+}
+.portrait small {
+  color: #98ebdc;
+}
+.portrait strong {
+  font-size: 25px;
+}
+.portrait p {
+  color: #c6dce6;
+}
+.portrait h1 {
+  font-size: 46px;
+}
+.signin h2 {
+  font-size: 30px;
+  margin-top: 14px;
+}
+.signin a {
+  text-align: center;
+  margin-top: 10px;
+  padding: 13px;
+}
+.guest {
+  border: 1px solid #bdd1da;
+  color: #12374e;
+}
+.signin .muted {
+  margin-top: 28px;
+}
+@media (max-width: 700px) {
+  .signin main {
+    grid-template-columns: 1fr;
+  }
+  .portrait,
+  .signin section {
+    padding: 24px;
+  }
+  .portrait {
+    gap: 12px;
+  }
+  .portrait h1 {
+    font-size: 30px;
+  }
+  .portrait svg,
+  .portrait p,
+  .portrait small {
+    display: none;
+  }
+  .tabs {
+    gap: 12px;
+  }
+  .tools button,
+  nav a,
+  nav button {
+    padding: 8px;
+    font-size: 14px;
+  }
+  nav,
+  .tools {
+    gap: 6px;
+  }
+  dialog {
+    padding: 15px;
+  }
+  #content fieldset {
+    padding: 9px;
+  }
+  .tabs button {
+    margin-left: 0;
+  }
+  .scope {
+    padding-top: 12px;
+  }
+  .hero h1 {
+    font-size: 28px;
+  }
+  .scope h2 {
+    font-size: 22px;
+  }
+}
