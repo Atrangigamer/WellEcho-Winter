@@ -1,6 +1,6 @@
 # WellEcho | Winter water desk
 
-[Open WellEcho](https://wellecho-winter.moulikgupta35.chatgpt.site/) · [Sign in](https://wellecho-winter.moulikgupta35.chatgpt.site/login) · [Original demo](https://youtu.be/BGoDY6pO-eA)
+[Open WellEcho](https://wellecho-winter.moulikgupta35.chatgpt.site/) · [Sign in](https://wellecho-winter.moulikgupta35.chatgpt.site/login) · [Watch the Winter Hacks demo](https://youtu.be/FJh3kXKl5wI)
 
 A what-if tool for village water coordinators. A drop in water level and the loss of a backup pipe are different events. Explore both before choosing which well to check. All 130 households and all measurements in the example are fictional.
 
@@ -44,6 +44,12 @@ The standalone browser posts to a local Node process. engine.js calculates the e
 Concept inspired by the WellEcho proposal in the user-supplied Breakthrough AWS Hackathon Project Ideas PDF. No PDF assets included. OpenAI Codex generated the implementation, tests, documentation and demo under participant direction. Browser captures used Playwright Core (Apache-2.0), Windows speech synthesis and FFmpeg. These tools are not distributed here.
 
 For planning experiments only. No real-time telemetry, failure prediction, health advice, dispatch or water quality testing.
+
+## Independent repair check
+
+After npm ci, run `node scenario-audit.cjs storm.json` or substitute a plan exported from Field Kit. The checker recomputes service using every subset of neighbourhoods, verifies the repair ranking and lists the extra households covered by a second repair. It prints the remaining shortfall and the limiting outages. No upload or AWS credentials are needed.
+
+Run `node scenario-audit.cjs` without a file for the reproducible test suite. It checks 500 synthetic networks, an all-closed stress case, ten invalid inputs and ninety synthetic echo timings. These exercises test implementation consistency. They do not establish real-world accuracy.
 
 ## Verification
 
